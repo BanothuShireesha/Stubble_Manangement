@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - Stubble Solutions Hub</title>
+<meta name="description" content="Sign up to Stubble Solutions Hub to manage crop residues and biodegradable waste.">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #A8E6CF, #DCEDC1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    main {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        text-align: center;
+        min-width: 300px;
+    }
+
+    header h1 {
+        margin-bottom: 25px;
+        color: #27ae60;
+        font-size: 2em;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    input, select {
+        padding: 10px;
+        font-size: 1em;
+        border-radius: 8px;
+        border: 1px solid #aaa;
+        width: 90%;
+        margin: auto;
+    }
+
+    button {
+        background: #27ae60;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #2ecc71;
+    }
+
+    p a {
+        color: #27ae60;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<main>
+    <header>
+        <h1>🌿 Stubble Solutions Hub - Sign Up</h1>
+    </header>
+
+    <form id="signupForm">
+        <input type="email" id="email" placeholder="Enter email" required>
+        <input type="password" id="password" placeholder="Enter password" required>
+
+        <!-- Role input pre-filled from index.html -->
+        <input type="text" id="roleInput" readonly>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+</main>
+
+<script>
+    // Pre-fill role from index page
+    const selectedRole = localStorage.getItem('selectedRole');
+    document.getElementById('roleInput').value = selectedRole || '';
+
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+        e.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const role = document.getElementById('roleInput').value;
+
+        // Password validation: lowercase, uppercase, digit, special character, min 6 chars
+        const pwdRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+        if(!pwdRegex.test(password)){
+            alert("Password must contain uppercase, lowercase, number, special character, min 6 chars");
+            return;
+        }
+
+        // Save user
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        // Check if email already exists
+        if(users.some(u => u.email === email)){
+            alert("Email already registered. Please login.");
+            return;
+        }
+
+        users.push({ email, password, role });
+        localStorage.setItem('users', JSON.stringify(users));
+
+        alert("Signup successful! Redirecting to login page.");
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>

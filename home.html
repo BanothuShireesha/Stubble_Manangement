@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stubble Solutions Hub - Sustainable Farming</title>
+<meta name="description" content="A platform to manage crop residues and biodegradable waste, promote sustainable farming, and learn about natural fertilizers.">
+<meta name="keywords" content="stubble, waste management, biodegradable, sustainable farming, crop residues, natural fertilizer, plant care">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 Stubble Solutions Hub</h1>
+    <p id="welcome"></p>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</header>
+
+<main>
+
+    <!-- Farmer Section -->
+    <section id="farmerSection" class="section" style="display:none;">
+        <h2>Add Your Harvest Waste</h2>
+        <form id="wasteForm" class="form-card">
+            <select id="crop">
+                <option value="">Select Crop</option>
+                <option value="paddy">Paddy</option>
+                <option value="bajra">Bajra</option>
+                <option value="maize">Maize</option>
+            </select>
+            <input type="number" id="weight" placeholder="Weight (kg)" required>
+            <input type="number" id="price" placeholder="Expected Price (₹)" required>
+            <button type="submit" class="submit-btn">Add Listing</button>
+        </form>
+
+        <h2>Crop Residues Submitted by Farmers</h2>
+        <div id="wasteListings" class="cards-grid"></div>
+    </section>
+
+    <!-- Waste Management Section -->
+    <section id="wmSection" class="section" style="display:none;">
+        <h2>Viewing all Crop Residues Submitted by Farmers</h2>
+        <div id="wasteListingsWM" class="cards-grid"></div>
+
+        <h2>Add Biodegradable Waste / Products</h2>
+        <form id="fertilizerForm" class="form-card">
+            <select id="fertCrop">
+                <option value="">Select Product</option>
+                <option value="paddy waste">Paddy Waste</option>
+                <option value="bajra waste">Bajra Waste</option>
+                <option value="maize waste">Maize Waste</option>
+            </select>
+            <input type="number" id="fertQuantity" placeholder="Quantity (kg)" required>
+            <input type="number" id="fertPrice" placeholder="Price (₹)" required>
+            <button type="submit" class="submit-btn">Add Product</button>
+        </form>
+
+        <h2>Your Added Biodegradable Waste / Products</h2>
+        <div id="fertilizerList" class="cards-grid"></div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videosSection" class="section">
+        <h2>Plant Care & Awareness</h2>
+        <div class="videos-grid">
+            <div class="video-card">
+                <img src="images/waste1.jpg" alt="Video 1 Thumbnail">
+                <iframe src="https://www.youtube.com/embed/ZDajOK2y7Ag?si=z-CFlp9azqdqpoe6" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="video-card">
+                <img src="images/waste2.jpg" alt="Video 2 Thumbnail">
+                <iframe src="https://www.youtube.com/embed/yZRZCkt9eQ0?si=AhaY0SqFt_9QlHSz" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="video-card">
+                <img src="images/waste3.jpg" alt="Video 3 Thumbnail">
+                <iframe src="https://www.youtube.com/embed/y9rJWghdr5Q?si=Y6bGn1oIs55j7gt_" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Contact Seller Chat Popup -->
+<div id="chatPopup" class="chat-popup" style="display:none;">
+    <div class="chat-header">
+        <span id="chatWith"></span>
+        <button onclick="closeChat()">X</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <textarea id="chatInput" placeholder="Type your message"></textarea>
+    <button id="sendBtn">Send</button>
+</div>
+
+<script src="home.js"></script>
+</body>
+</html>

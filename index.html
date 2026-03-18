@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stubble Solutions Hub - Role Selection</title>
+<meta name="description" content="Choose your role and login/signup to manage crop residues and biodegradable waste.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 Stubble Solutions Hub</h1>
+</header>
+
+<main class="centered-main">
+    <section id="roleSelect">
+        <h2>Select Your Role</h2>
+        <select id="roleDropdown">
+            <option value="">-- Choose Role --</option>
+            <option value="Farmer">Farmer</option>
+            <option value="Waste Management">Waste Management</option>
+        </select>
+        <div class="role-buttons">
+            <button onclick="goToLogin()">Login</button>
+            <button onclick="goToSignup()">Sign Up</button>
+        </div>
+    </section>
+</main>
+
+<script>
+function goToLogin(){
+    const role = document.getElementById('roleDropdown').value;
+    if(!role){ alert("Please select a role"); return; }
+    localStorage.setItem('selectedRole', role);
+    window.location.href = "login.html";
+}
+
+function goToSignup(){
+    const role = document.getElementById('roleDropdown').value;
+    if(!role){ alert("Please select a role"); return; }
+    localStorage.setItem('selectedRole', role);
+    window.location.href = "signup.html";
+}
+</script>
+
+</body>
+</html>
