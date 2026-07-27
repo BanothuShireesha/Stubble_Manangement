@@ -13,67 +13,67 @@
 <header>
     <h1>🌿 Stubble Solutions Hub</h1>
     <p id="welcome"></p>
-    <button id="logoutBtn" class="logout-btn">Logout</button>
+    <button id="logoutBtn" class="logout-btn">Log out</button>
 </header>
 
 <main>
 
     <!-- Farmer Section -->
     <section id="farmerSection" class="section" style="display:none;">
-        <h2>Add Your Harvest Waste</h2>
+        <h2>🌾 Add Your Harvest Waste</h2>
         <form id="wasteForm" class="form-card">
-            <select id="crop">
+            <select id="crop" required aria-label="Select crop">
                 <option value="">Select Crop</option>
                 <option value="paddy">Paddy</option>
                 <option value="bajra">Bajra</option>
                 <option value="maize">Maize</option>
             </select>
-            <input type="number" id="weight" placeholder="Weight (kg)" required>
-            <input type="number" id="price" placeholder="Expected Price (₹)" required>
-            <button type="submit" class="submit-btn">Add Listing</button>
+            <input type="number" id="weight" placeholder="Weight (kg)" min="0" required aria-label="Weight in kilograms">
+            <input type="number" id="price" placeholder="Expected Price (₹)" min="0" required aria-label="Expected price in rupees">
+            <button type="submit" class="submit-btn">+ Add Listing</button>
         </form>
 
-        <h2>Crop Residues Submitted by Farmers</h2>
+        <h2>📋 Crop Residues Submitted by Farmers</h2>
         <div id="wasteListings" class="cards-grid"></div>
     </section>
 
     <!-- Waste Management Section -->
     <section id="wmSection" class="section" style="display:none;">
-        <h2>Viewing all Crop Residues Submitted by Farmers</h2>
+        <h2>📋 Viewing All Crop Residues Submitted by Farmers</h2>
         <div id="wasteListingsWM" class="cards-grid"></div>
 
-        <h2>Add Biodegradable Waste / Products</h2>
+        <h2 style="margin-top:32px;">♻️ Add Biodegradable Waste / Products</h2>
         <form id="fertilizerForm" class="form-card">
-            <select id="fertCrop">
+            <select id="fertCrop" required aria-label="Select product">
                 <option value="">Select Product</option>
                 <option value="paddy waste">Paddy Waste</option>
                 <option value="bajra waste">Bajra Waste</option>
                 <option value="maize waste">Maize Waste</option>
             </select>
-            <input type="number" id="fertQuantity" placeholder="Quantity (kg)" required>
-            <input type="number" id="fertPrice" placeholder="Price (₹)" required>
-            <button type="submit" class="submit-btn">Add Product</button>
+            <input type="number" id="fertQuantity" placeholder="Quantity (kg)" min="0" required aria-label="Quantity in kilograms">
+            <input type="number" id="fertPrice" placeholder="Price (₹)" min="0" required aria-label="Price in rupees">
+            <button type="submit" class="submit-btn">+ Add Product</button>
         </form>
 
-        <h2>Your Added Biodegradable Waste / Products</h2>
+        <h2>🗂️ Your Added Biodegradable Waste / Products</h2>
         <div id="fertilizerList" class="cards-grid"></div>
     </section>
 
     <!-- Videos Section -->
     <section id="videosSection" class="section">
-        <h2>Plant Care & Awareness</h2>
+        <h2>🌱 Plant Care & Awareness</h2>
         <div class="videos-grid">
             <div class="video-card">
                 <img src="images/waste1.jpg" alt="Video 1 Thumbnail">
-                <iframe src="https://www.youtube.com/embed/ZDajOK2y7Ag?si=z-CFlp9azqdqpoe6" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/ZDajOK2y7Ag?si=z-CFlp9azqdqpoe6" title="Plant care video 1" frameborder="0" allowfullscreen loading="lazy"></iframe>
             </div>
             <div class="video-card">
                 <img src="images/waste2.jpg" alt="Video 2 Thumbnail">
-                <iframe src="https://www.youtube.com/embed/yZRZCkt9eQ0?si=AhaY0SqFt_9QlHSz" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/yZRZCkt9eQ0?si=AhaY0SqFt_9QlHSz" title="Plant care video 2" frameborder="0" allowfullscreen loading="lazy"></iframe>
             </div>
             <div class="video-card">
                 <img src="images/waste3.jpg" alt="Video 3 Thumbnail">
-                <iframe src="https://www.youtube.com/embed/y9rJWghdr5Q?si=Y6bGn1oIs55j7gt_" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/y9rJWghdr5Q?si=Y6bGn1oIs55j7gt_" title="Plant care video 3" frameborder="0" allowfullscreen loading="lazy"></iframe>
             </div>
         </div>
     </section>
@@ -84,7 +84,7 @@
 <div id="chatPopup" class="chat-popup" style="display:none;">
     <div class="chat-header">
         <span id="chatWith"></span>
-        <button onclick="closeChat()">X</button>
+        <button onclick="closeChat()" aria-label="Close chat">✕</button>
     </div>
     <div id="chatMessages" class="chat-messages"></div>
     <textarea id="chatInput" placeholder="Type your message"></textarea>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in - Smart Stubble</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+:root{
+    --soil: #221D14;
+    --soil-2: #2E2718;
+    --moss: #3F5B3E;
+    --moss-light: #5A7D57;
+    --gold: #CB9A3D;
+    --gold-light: #E0B968;
+    --paper: #F5EFDD;
+    --paper-2: #EFE7CE;
+    --rust: #8B4A3C;
+    --ink: #221D14;
+    --ink-soft: #6B6252;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Public Sans', sans-serif;
+    background:var(--soil);
+    color:var(--ink);
+    display:flex;
+}
+
+/* ============ LEFT: EDITORIAL PANEL ============ */
+
+.panel-left{
+    flex:1.1;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(203,154,61,0.12), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(90,125,87,0.18), transparent 50%),
+        var(--soil);
+    color:var(--paper);
+    padding:64px 64px 48px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+}
+
+.brand-mark{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+}
+
+.brand-mark .dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--gold);
+}
+
+.hero-copy{
+    max-width:520px;
+}
+
+.hero-copy .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--moss-light);
+    margin-bottom:18px;
+    display:block;
+}
+
+.hero-copy h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-optical-sizing:auto;
+    font-size:clamp(38px, 4.2vw, 58px);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    margin:0 0 22px;
+    color:#FBF7EA;
+}
+
+.hero-copy h1 em{
+    font-style:italic;
+    color:var(--gold-light);
+    font-weight:500;
+}
+
+.hero-copy p{
+    font-size:16px;
+    line-height:1.65;
+    color:#C9C2AE;
+    margin:0;
+}
+
+/* Furrow motif — plowed field rows, the signature element */
+.furrows{
+    margin-top:52px;
+}
+
+.furrow-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 0;
+    border-top:1px solid rgba(245,239,221,0.12);
+}
+
+.furrow-row:last-child{
+    border-bottom:1px solid rgba(245,239,221,0.12);
+}
+
+.furrow-row .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    width:28px;
+    flex-shrink:0;
+}
+
+.furrow-row .label{
+    font-size:14.5px;
+    color:#DAD4C0;
+    flex:1;
+}
+
+.furrow-row .stat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--moss-light);
+}
+
+.panel-footer{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:#8A8266;
+    letter-spacing:0.04em;
+}
+
+/* ============ RIGHT: FORM PANEL ============ */
+
+.panel-right{
+    width:480px;
+    flex-shrink:0;
+    background:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px;
+    position:relative;
+}
+
+.form-card{
+    width:100%;
+    max-width:360px;
+}
+
+.form-card .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--moss);
+    margin-bottom:10px;
+    display:block;
+}
+
+.form-card h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:32px;
+    margin:0 0 8px;
+    color:var(--soil);
+}
+
+.form-card .sub{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0 0 34px;
+    line-height:1.5;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+}
+
+input, select{
+    padding:13px 14px;
+    font-size:15px;
+    font-family:'Public Sans', sans-serif;
+    border-radius:6px;
+    border:1.5px solid #DED3B0;
+    background:#FFFDF7;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+    width:100%;
+}
+
+input::placeholder{
+    color:#B4A98C;
+}
+
+input:focus, select:focus{
+    border-color:var(--moss);
+    box-shadow:0 0 0 3px rgba(63,91,62,0.14);
+}
+
+select{
+    cursor:pointer;
+    appearance:none;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6252' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    background-size:16px;
+    padding-right:38px;
+}
+
+button[type="submit"]{
+    margin-top:8px;
+    background:var(--soil);
+    color:var(--paper);
+    border:none;
+    padding:14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    font-family:'Public Sans', sans-serif;
+    letter-spacing:0.01em;
+    transition:background .15s ease, transform .1s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+button[type="submit"]:hover{
+    background:var(--moss);
+}
+
+button[type="submit"]:active{
+    transform:scale(0.98);
+}
+
+.form-footer{
+    margin-top:28px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+}
+
+.form-footer a{
+    text-decoration:none;
+    color:var(--rust);
+    font-weight:600;
+}
+
+.form-footer a:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+@media(max-width:900px){
+
+    body{ flex-direction:column; }
+
+    .panel-left{
+        min-height:auto;
+        padding:40px 28px;
+    }
+
+    .furrows{ display:none; }
+
+    .panel-right{
+        width:100%;
+        padding:40px 24px 56px;
+    }
+
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+}
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel-left">
+
+    <div class="brand-mark">
+        <span class="dot"></span>
+        SMART STUBBLE
+    </div>
+
+    <div class="hero-copy">
+        <span class="eyebrow">Post-harvest, put to use</span>
+        <h1>Every field row <em>becomes</em> something again.</h1>
+        <p>Connecting farmers with waste managers to move stubble off the field and into fertilizer — instead of up in smoke.</p>
+
+        <div class="furrows">
+
+            <div class="furrow-row">
+                <span class="num">01</span>
+                <span class="label">Farmer lists the stubble</span>
+                <span class="stat">crop · qty · location</span>
+            </div>
+
+            <div class="furrow-row">
+                <span class="num">02</span>
+                <span class="label">Waste manager accepts pickup</span>
+                <span class="stat">date confirmed</span>
+            </div>
+
+            <div class="furrow-row">
+                <span class="num">03</span>
+                <span class="label">Collected & composted</span>
+                <span class="stat">cycle complete</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel-footer">
+        SMART STUBBLE MANAGEMENT SYSTEM
+    </div>
+
+</div>
+
+<div class="panel-right">
+
+    <div class="form-card">
+
+        <span class="kicker">Welcome back</span>
+        <h2>Log in</h2>
+        <p class="sub">Enter your details to reach your dashboard.</p>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="field">
+                <label for="roleInput">Role</label>
+                <select id="roleInput" required>
+                    <option value="">Select role</option>
+                    <option value="Farmer">Farmer</option>
+                    <option value="Waste Management">Waste Management</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit">
+                Log in
+                <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i>
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+            Don't have an account? <a href="signup.html">Sign up</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    const password = document.getElementById("password").value.trim();
+
+    const role = document.getElementById("roleInput").value;
+
+    try{
+
+        const response = await fetch("http://localhost:5000/api/auth/login",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                email,
+                password
+            })
+
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+
+            alert(data.message);
+
+            return;
+
+        }
+
+        if(data.user.role !== role){
+
+            alert("Selected role does not match your account.");
+
+            return;
+
+        }
+
+        // Save logged-in user
+        localStorage.setItem("currentUser", JSON.stringify(data.user));
+
+        alert("Login Successful");
+
+        // Redirect based on role
+        if(data.user.role === "Farmer"){
+
+            window.location.href = "farmer.html";
+
+        }
+        else if(data.user.role === "Waste Management"){
+
+            window.location.href = "waste_management.html";
+
+        }
+        else{
+
+            window.location.href = "admin.html";
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert("Cannot connect to backend.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

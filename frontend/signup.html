@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up - Smart Stubble</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+:root{
+    --soil: #221D14;
+    --moss: #3F5B3E;
+    --moss-light: #5A7D57;
+    --gold: #CB9A3D;
+    --gold-light: #E0B968;
+    --paper: #F5EFDD;
+    --rust: #8B4A3C;
+    --ink: #221D14;
+    --ink-soft: #6B6252;
+    --error: #B5453B;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Public Sans', sans-serif;
+    background:var(--soil);
+    color:var(--ink);
+    display:flex;
+}
+
+/* ============ LEFT: EDITORIAL PANEL ============ */
+
+.panel-left{
+    flex:1.1;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(203,154,61,0.12), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(90,125,87,0.18), transparent 50%),
+        var(--soil);
+    color:var(--paper);
+    padding:64px 64px 48px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+}
+
+.brand-mark{
+    display:flex; align-items:center; gap:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light);
+}
+
+.brand-mark .dot{ width:8px; height:8px; border-radius:50%; background:var(--gold); }
+
+.hero-copy{ max-width:520px; }
+
+.hero-copy .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    letter-spacing:0.12em; text-transform:uppercase; color:var(--moss-light);
+    margin-bottom:18px; display:block;
+}
+
+.hero-copy h1{
+    font-family:'Fraunces', serif; font-weight:600; font-optical-sizing:auto;
+    font-size:clamp(38px, 4.2vw, 58px); line-height:1.06; letter-spacing:-0.01em;
+    margin:0 0 22px; color:#FBF7EA;
+}
+
+.hero-copy h1 em{ font-style:italic; color:var(--gold-light); font-weight:500; }
+
+.hero-copy p{ font-size:16px; line-height:1.65; color:#C9C2AE; margin:0; }
+
+.perks{ margin-top:52px; display:flex; flex-direction:column; gap:0; }
+
+.perk-row{
+    display:flex; align-items:center; gap:14px; padding:16px 0;
+    border-top:1px solid rgba(245,239,221,0.12);
+}
+.perk-row:last-child{ border-bottom:1px solid rgba(245,239,221,0.12); }
+
+.perk-row i{ color:var(--gold); width:20px; text-align:center; }
+.perk-row .label{ font-size:14.5px; color:#DAD4C0; flex:1; }
+
+.panel-footer{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    color:#8A8266; letter-spacing:0.04em;
+}
+
+/* ============ RIGHT: FORM PANEL ============ */
+
+.panel-right{
+    width:480px; flex-shrink:0; background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    padding:48px; position:relative;
+    overflow-y:auto;
+}
+
+.form-card{ width:100%; max-width:360px; }
+
+.form-card .kicker{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--moss);
+    margin-bottom:10px; display:block;
+}
+
+.form-card h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:32px;
+    margin:0 0 8px; color:var(--soil);
+}
+
+.form-card .sub{ font-size:14.5px; color:var(--ink-soft); margin:0 0 30px; line-height:1.5; }
+
+form{ display:flex; flex-direction:column; gap:16px; }
+
+.field{ display:flex; flex-direction:column; gap:7px; }
+
+.field label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);
+}
+
+.input-wrap{ position:relative; }
+
+input, select{
+    padding:13px 14px; font-size:15px; font-family:'Public Sans', sans-serif;
+    border-radius:6px; border:1.5px solid #DED3B0; background:#FFFDF7;
+    color:var(--ink); outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+    width:100%;
+}
+
+input::placeholder{ color:#B4A98C; }
+
+input:focus, select:focus{
+    border-color:var(--moss);
+    box-shadow:0 0 0 3px rgba(63,91,62,0.14);
+}
+
+input.invalid{ border-color:var(--error); }
+input.invalid:focus{ box-shadow:0 0 0 3px rgba(181,69,59,0.14); }
+
+.toggle-pwd{
+    position:absolute; right:12px; top:50%; transform:translateY(-50%);
+    background:none; border:none; color:var(--ink-soft); cursor:pointer;
+    font-size:15px; padding:4px;
+}
+
+select{
+    cursor:pointer; appearance:none;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6252' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+    background-repeat:no-repeat; background-position:right 14px center;
+    background-size:16px; padding-right:38px;
+}
+
+.error-text{
+    font-size:12.5px; color:var(--error); min-height:16px; display:none;
+}
+.error-text.show{ display:block; }
+
+.strength{
+    height:4px; border-radius:3px; background:#E4DAB9; overflow:hidden; margin-top:2px;
+}
+.strength-bar{ height:100%; width:0%; background:var(--error); transition:width .2s ease, background .2s ease; }
+
+.strength-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); min-height:14px;
+}
+
+button[type="submit"]{
+    margin-top:8px; background:var(--soil); color:var(--paper); border:none;
+    padding:14px; border-radius:6px; cursor:pointer; font-size:15px; font-weight:600;
+    font-family:'Public Sans', sans-serif; letter-spacing:0.01em;
+    transition:background .15s ease, transform .1s ease;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+}
+
+button[type="submit"]:hover{ background:var(--moss); }
+button[type="submit"]:active{ transform:scale(0.98); }
+button[type="submit"]:disabled{ opacity:0.6; cursor:not-allowed; }
+
+.form-footer{ margin-top:26px; font-size:14px; color:var(--ink-soft); text-align:center; }
+.form-footer a{ text-decoration:none; color:var(--rust); font-weight:600; }
+.form-footer a:hover{ text-decoration:underline; }
+
+.banner{
+    display:none; padding:12px 14px; border-radius:6px; font-size:13.5px;
+    margin-bottom:18px; line-height:1.4;
+}
+.banner.show{ display:block; }
+.banner.success{ background:#E7EEE3; color:var(--moss); border:1px solid #C9DABF; }
+.banner.error{ background:#F5E0DE; color:var(--error); border:1px solid #E6BAB4; }
+
+@media(max-width:900px){
+    body{ flex-direction:column; }
+    .panel-left{ min-height:auto; padding:40px 28px; }
+    .perks{ display:none; }
+    .panel-right{ width:100%; padding:40px 24px 56px; }
+}
+
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel-left">
+
+    <div class="brand-mark"><span class="dot"></span> SMART STUBBLE</div>
+
+    <div class="hero-copy">
+        <span class="eyebrow">Join the network</span>
+        <h1>Turn stubble into <em>something better.</em></h1>
+        <p>Create an account to list crop residues, find pickup partners, or source biodegradable products — all in one place.</p>
+
+        <div class="perks">
+            <div class="perk-row"><i class="fa-solid fa-seedling"></i><span class="label">Farmers list stubble in seconds</span></div>
+            <div class="perk-row"><i class="fa-solid fa-truck"></i><span class="label">Waste managers schedule pickups</span></div>
+            <div class="perk-row"><i class="fa-solid fa-comments"></i><span class="label">Message each other directly, no middleman</span></div>
+        </div>
+    </div>
+
+    <div class="panel-footer">SMART STUBBLE MANAGEMENT SYSTEM</div>
+
+</div>
+
+<div class="panel-right">
+
+    <div class="form-card">
+
+        <span class="kicker">Get started</span>
+        <h2>Create your account</h2>
+        <p class="sub">Takes less than a minute.</p>
+
+        <div id="banner" class="banner"></div>
+
+        <form id="signupForm" novalidate>
+
+            <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" placeholder="e.g. Ramesh Kumar" required autocomplete="name">
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+                <span class="error-text" id="emailError">Please enter a valid email address.</span>
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" required autocomplete="tel">
+                <span class="error-text" id="phoneError">Enter a valid 10-digit mobile number starting with 6-9.</span>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" placeholder="Create a password" required autocomplete="new-password">
+                    <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
+                <span class="strength-label" id="strengthLabel"></span>
+                <span class="error-text" id="passwordError">Needs uppercase, lowercase, a number, a special character, 6+ chars.</span>
+            </div>
+
+            <div class="field">
+                <label for="roleInput">Role</label>
+                <select id="roleInput" required>
+                    <option value="">Select role</option>
+                    <option value="Farmer">Farmer</option>
+                    <option value="Waste Management">Waste Management</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                Sign up
+                <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i>
+            </button>
+
+        </form>
+
+        <p class="form-footer">Already have an account? <a href="login.html">Log in</a></p>
+
+    </div>
+
+</div>
+
+<script>
+
+const pwdRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+const phoneRegex = /^[6-9]\d{9}$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const passwordInput = document.getElementById("password");
+const strengthBar = document.getElementById("strengthBar");
+const strengthLabel = document.getElementById("strengthLabel");
+
+function scorePassword(pwd){
+    let score = 0;
+    if(pwd.length >= 6) score++;
+    if(/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) score++;
+    if(/\d/.test(pwd)) score++;
+    if(/[@$!%*?&]/.test(pwd)) score++;
+    if(pwd.length >= 10) score++;
+    return score;
+}
+
+passwordInput.addEventListener("input", () => {
+    const pwd = passwordInput.value;
+    const score = scorePassword(pwd);
+    const pct = pwd.length === 0 ? 0 : (score / 5) * 100;
+    strengthBar.style.width = pct + "%";
+
+    if(pwd.length === 0){
+        strengthLabel.textContent = "";
+        strengthBar.style.background = "#E4DAB9";
+    } else if(score <= 2){
+        strengthLabel.textContent = "Weak";
+        strengthBar.style.background = "#B5453B";
+    } else if(score <= 3){
+        strengthLabel.textContent = "Okay";
+        strengthBar.style.background = "#CB9A3D";
+    } else{
+        strengthLabel.textContent = "Strong";
+        strengthBar.style.background = "#3F5B3E";
+    }
+});
+
+document.getElementById("togglePwd").addEventListener("click", function(){
+    const isPwd = passwordInput.type === "password";
+    passwordInput.type = isPwd ? "text" : "password";
+    this.innerHTML = isPwd ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+    this.setAttribute("aria-label", isPwd ? "Hide password" : "Show password");
+});
+
+function showBanner(message, type){
+    const banner = document.getElementById("banner");
+    banner.textContent = message;
+    banner.className = "banner show " + type;
+}
+
+function setFieldError(inputId, errorId, isInvalid){
+    document.getElementById(inputId).classList.toggle("invalid", isInvalid);
+    document.getElementById(errorId).classList.toggle("show", isInvalid);
+}
+
+document.getElementById("signupForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const role = document.getElementById("roleInput").value;
+
+    const emailValid = emailRegex.test(email);
+    const phoneValid = phoneRegex.test(phone);
+    const pwdValid = pwdRegex.test(password);
+
+    setFieldError("email", "emailError", !emailValid);
+    setFieldError("phone", "phoneError", !phoneValid);
+    setFieldError("password", "passwordError", !pwdValid);
+
+    if(!emailValid || !phoneValid || !pwdValid){
+        showBanner("Please fix the highlighted fields before continuing.", "error");
+        return;
+    }
+
+    if(!role){
+        showBanner("Please select a role.", "error");
+        return;
+    }
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Creating account… <i class="fa-solid fa-spinner fa-spin" style="font-size:13px;"></i>';
+
+    try{
+
+        const response = await fetch("http://localhost:5000/api/auth/register",{
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body:JSON.stringify({ name, email, phone, password, role })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            showBanner(data.message || "Something went wrong. Please try again.", "error");
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Sign up <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i>';
+            return;
+        }
+
+        showBanner(data.message || "Account created! Redirecting to login…", "success");
+
+        setTimeout(() => { window.location.href = "login.html"; }, 900);
+
+    }
+    catch(error){
+        console.error(error);
+        showBanner("Cannot connect to backend server.", "error");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Sign up <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i>';
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Smart Stubble Management | Waste Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ============================================================
+   Smart Stubble — Waste Management Dashboard
+   Re-themed to match the rest of the product (soil / moss / gold
+   palette, Fraunces + Public Sans + IBM Plex Mono). Every class
+   and id below is unchanged from the original file — only the
+   visual design changed, so the existing JavaScript keeps working
+   exactly as before.
+   ============================================================ */
+
+:root{
+    --soil:#221D14;
+    --soil-2:#2E2718;
+    --moss:#3F5B3E;
+    --moss-light:#5A7D57;
+    --moss-pale:#E7EEE3;
+    --gold:#CB9A3D;
+    --gold-light:#E0B968;
+    --paper:#F5EFDD;
+    --paper-2:#EFE7CE;
+    --card:#FFFFFF;
+    --rust:#8B4A3C;
+    --rust-pale:#F5E4DF;
+    --ink:#221D14;
+    --ink-soft:#6B6252;
+    --border:#E7E1CF;
+    --blue:#3E6B9B;
+    --radius:16px;
+    --shadow-sm:0 4px 14px rgba(34,29,20,.06);
+    --shadow-md:0 10px 28px rgba(34,29,20,.10);
+    --shadow-lg:0 20px 48px rgba(34,29,20,.20);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Public Sans',sans-serif;
+scroll-behavior:smooth;
+}
+
+h1,h2,h3,.sidebar h2,.welcome h1,.section h2{
+font-family:'Fraunces',serif;
+font-weight:600;
+}
+
+body{
+background:var(--paper);
+color:var(--ink);
+overflow-x:hidden;
+}
+
+/* ===========================
+NAVBAR
+=========================== */
+
+.navbar{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+right:0;
+
+height:72px;
+
+background:var(--soil);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 32px;
+
+box-shadow:0 4px 20px rgba(0,0,0,.25);
+
+z-index:999;
+
+}
+
+.logo{
+
+color:#FBF7EA;
+
+font-size:22px;
+
+font-weight:700;
+
+font-family:'Fraunces',serif;
+
+letter-spacing:0.01em;
+
+}
+
+.nav-links{
+
+display:flex;
+
+list-style:none;
+
+gap:28px;
+
+}
+
+.nav-links li{
+
+list-style:none;
+
+}
+
+.nav-links a{
+
+text-decoration:none;
+
+color:#DAD4C0;
+
+font-weight:500;
+
+font-size:14.5px;
+
+transition:.2s;
+
+}
+
+.nav-links a:hover{
+
+color:var(--gold-light);
+
+}
+
+/* ===========================
+PROFILE
+=========================== */
+
+.profile-menu{
+
+position:relative;
+
+}
+
+.profile-card{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+cursor:pointer;
+
+background:rgba(245,239,221,0.08);
+
+padding:7px 16px 7px 7px;
+
+border-radius:40px;
+
+border:1px solid rgba(245,239,221,0.16);
+
+transition:.2s;
+
+}
+
+.profile-card:hover{
+
+background:rgba(245,239,221,0.14);
+
+}
+
+.profile-card img{
+
+width:40px;
+
+height:40px;
+
+border-radius:50%;
+
+border:2px solid var(--gold);
+
+}
+
+.profile-card h4{
+
+font-size:14px;
+
+margin-bottom:2px;
+
+color:#FBF7EA;
+
+font-family:'Public Sans',sans-serif;
+
+}
+
+.profile-card small{
+
+font-size:11.5px;
+
+color:#B9B29A;
+
+font-family:'IBM Plex Mono',monospace;
+
+}
+
+.profile-modal{
+
+width:430px;
+
+text-align:center;
+
+}
+
+.profile-header{
+
+padding-bottom:20px;
+
+border-bottom:1px solid var(--border);
+
+margin-bottom:20px;
+
+}
+
+.profile-avatar{
+
+width:90px;
+
+height:90px;
+
+border-radius:50%;
+
+margin-bottom:15px;
+
+border:4px solid var(--gold);
+
+}
+
+.profile-header h2{
+
+margin:8px 0;
+
+color:var(--soil);
+
+}
+
+.profile-header p{
+
+color:var(--ink-soft);
+
+font-weight:500;
+
+}
+
+.profile-details{
+
+text-align:left;
+
+}
+
+.profile-row{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:14px 0;
+
+border-bottom:1px solid var(--border);
+
+}
+
+.profile-row span{
+
+color:var(--ink-soft);
+
+font-weight:500;
+
+}
+
+.profile-row strong{
+
+color:var(--ink);
+
+}
+
+.save-btn{
+
+width:100%;
+
+margin-top:25px;
+
+padding:14px;
+
+background:var(--soil);
+
+font-size:15.5px;
+
+border:none;
+
+border-radius:9px;
+
+color:var(--paper);
+
+cursor:pointer;
+
+transition:.2s;
+
+font-weight:600;
+
+}
+
+.save-btn:hover{
+
+background:var(--moss);
+
+}
+
+.settings-modal{
+
+width:500px;
+
+}
+
+.setting-item{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:18px 0;
+
+border-bottom:1px solid var(--border);
+
+}
+
+.setting-item h4{
+
+margin-bottom:4px;
+
+color:var(--soil);
+
+font-family:'Public Sans',sans-serif;
+
+font-weight:600;
+
+}
+
+.setting-item small{
+
+color:var(--ink-soft);
+
+}
+
+.switch{
+
+position:relative;
+
+display:inline-block;
+
+width:52px;
+
+height:28px;
+
+}
+
+.switch input{
+
+display:none;
+
+}
+
+.slider{
+
+position:absolute;
+
+cursor:pointer;
+
+top:0;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+background:#DDD4B8;
+
+border-radius:30px;
+
+transition:.3s;
+
+}
+
+.slider:before{
+
+position:absolute;
+
+content:"";
+
+height:22px;
+
+width:22px;
+
+left:3px;
+
+bottom:3px;
+
+background:white;
+
+border-radius:50%;
+
+transition:.3s;
+
+box-shadow:0 2px 5px rgba(0,0,0,.2);
+
+}
+
+.switch input:checked + .slider{
+
+background:var(--moss);
+
+}
+
+.switch input:checked + .slider:before{
+
+transform:translateX(24px);
+
+}
+
+.dropdown{
+
+display:none;
+
+position:absolute;
+
+right:0;
+
+top:64px;
+
+width:220px;
+
+background:var(--card);
+
+border-radius:14px;
+
+overflow:hidden;
+
+box-shadow:var(--shadow-lg);
+
+border:1px solid var(--border);
+
+z-index:999;
+
+}
+
+.dropdown a{
+
+display:block;
+
+padding:14px 16px;
+
+text-decoration:none;
+
+color:var(--ink);
+
+font-size:14px;
+
+font-weight:500;
+
+transition:.2s;
+
+}
+
+.dropdown a:hover{
+
+background:var(--moss-pale);
+
+padding-left:22px;
+
+color:var(--moss);
+
+}
+
+/* ===========================
+LAYOUT
+=========================== */
+
+.main-container{
+
+display:flex;
+
+margin-top:72px;
+
+}
+
+.sidebar{
+
+position:fixed;
+
+left:0;
+
+top:72px;
+
+bottom:0;
+
+width:240px;
+
+background:var(--soil-2);
+
+padding:25px 16px;
+
+overflow:auto;
+
+border-right:1px solid rgba(245,239,221,0.06);
+
+}
+
+.sidebar h2{
+
+color:#FBF7EA;
+
+text-align:center;
+
+margin-bottom:26px;
+
+font-size:19px;
+
+}
+
+.sidebar a{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:13px 16px;
+
+margin-bottom:8px;
+
+text-decoration:none;
+
+color:#C9C2AE;
+
+border-radius:10px;
+
+transition:.2s;
+
+font-weight:500;
+
+font-size:14.5px;
+
+}
+
+.sidebar a:hover{
+
+background:rgba(203,154,61,0.14);
+
+color:var(--gold-light);
+
+padding-left:20px;
+
+}
+
+.content{
+
+margin-left:240px;
+
+padding:32px;
+
+width:calc(100% - 240px);
+
+}
+
+/* ===========================
+TOP BAR
+=========================== */
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:26px;
+
+gap:20px;
+
+}
+
+.search-box{
+
+width:70%;
+
+}
+
+.search-box input{
+
+width:100%;
+
+padding:13px 20px;
+
+border-radius:30px;
+
+border:1.5px solid var(--border);
+
+font-size:14.5px;
+
+outline:none;
+
+transition:.2s;
+
+background:var(--card);
+
+margin-bottom:0;
+
+}
+
+.search-box input:focus{
+
+border-color:var(--moss);
+
+box-shadow:0 0 0 3px rgba(63,91,62,0.14);
+
+}
+
+.notification{
+
+position:relative;
+
+font-size:24px;
+
+cursor:pointer;
+
+color:var(--soil);
+
+transition:.2s;
+
+}
+
+.notification:hover{
+
+color:var(--moss);
+
+}
+
+.notification span{
+
+position:absolute;
+
+top:-8px;
+
+right:-10px;
+
+background:var(--rust);
+
+color:white;
+
+font-size:11px;
+
+padding:2px 7px;
+
+border-radius:50%;
+
+font-family:'IBM Plex Mono',monospace;
+
+}
+
+.notification-panel{
+
+display:none;
+
+position:absolute;
+
+top:66px;
+
+right:25px;
+
+width:340px;
+
+background:var(--card);
+
+border-radius:14px;
+
+box-shadow:var(--shadow-lg);
+
+border:1px solid var(--border);
+
+overflow:hidden;
+
+z-index:9999;
+
+}
+
+.notification-panel h3{
+
+background:var(--soil);
+
+color:#FBF7EA;
+
+padding:15px 18px;
+
+font-size:16px;
+
+}
+
+.notification-item{
+
+padding:15px 18px;
+
+border-bottom:1px solid var(--border);
+
+transition:.2s;
+
+cursor:pointer;
+
+font-size:14px;
+
+}
+
+.notification-item:hover{
+
+background:var(--moss-pale);
+
+}
+
+.notification-item small{
+
+color:var(--ink-soft);
+
+}
+
+.emptyNotification{
+
+padding:26px;
+
+text-align:center;
+
+color:var(--ink-soft);
+
+font-size:13.5px;
+
+}
+
+/* ===========================
+WELCOME
+=========================== */
+
+.welcome{
+
+background:
+    radial-gradient(circle at 20% 20%, rgba(245,239,221,0.10), transparent 45%),
+    linear-gradient(135deg,var(--moss),var(--soil-2));
+
+color:#FBF7EA;
+
+padding:30px 32px;
+
+border-radius:var(--radius);
+
+margin-bottom:30px;
+
+box-shadow:var(--shadow-md);
+
+}
+
+.welcome h1{
+
+font-size:28px;
+
+margin-bottom:8px;
+
+color:#FBF7EA;
+
+}
+
+.welcome p{
+
+color:#D8D2BE;
+
+}
+
+/* ===========================
+DASHBOARD CARDS
+=========================== */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:22px;
+
+margin-bottom:35px;
+
+}
+
+.card{
+
+background:var(--card);
+
+height:170px;
+
+border-radius:var(--radius);
+
+padding:22px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+box-shadow:var(--shadow-sm);
+
+border:1px solid var(--border);
+
+transition:.25s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+box-shadow:var(--shadow-md);
+
+}
+
+.card .icon{
+
+font-size:36px;
+
+margin-bottom:10px;
+
+}
+
+.card h3{
+
+font-size:14px;
+
+color:var(--ink-soft);
+
+margin-bottom:8px;
+
+font-family:'IBM Plex Mono',monospace;
+
+font-weight:500;
+
+text-transform:uppercase;
+
+letter-spacing:0.03em;
+
+}
+
+.card p{
+
+font-size:36px;
+
+font-weight:700;
+
+color:var(--soil);
+
+font-family:'Fraunces',serif;
+
+}
+
+.card small{
+
+margin-top:8px;
+
+font-size:12.5px;
+
+color:var(--ink-soft);
+
+}
+
+.total{
+
+border-left:5px solid var(--blue);
+
+}
+
+.pending{
+
+border-left:5px solid var(--gold);
+
+}
+
+.accepted{
+
+border-left:5px solid var(--moss-light);
+
+}
+
+.completed{
+
+border-left:5px solid var(--moss);
+
+}
+
+/* ===========================
+COMMON SECTION
+=========================== */
+
+.section{
+
+background:var(--card);
+
+border-radius:var(--radius);
+
+padding:26px;
+
+margin-bottom:28px;
+
+box-shadow:var(--shadow-sm);
+
+border:1px solid var(--border);
+
+animation:fadeIn .4s ease;
+
+}
+
+.section h2{
+
+margin-bottom:20px;
+
+color:var(--soil);
+
+font-size:21px;
+
+padding-bottom:14px;
+
+border-bottom:1px solid var(--border);
+
+}
+
+/* ===========================
+FORMS
+=========================== */
+
+label{
+
+display:block;
+
+margin-bottom:7px;
+
+font-weight:600;
+
+color:var(--ink-soft);
+
+font-size:12.5px;
+
+text-transform:uppercase;
+
+letter-spacing:0.04em;
+
+font-family:'IBM Plex Mono',monospace;
+
+}
+
+input,
+textarea,
+select{
+
+width:100%;
+
+padding:12px 15px;
+
+margin-bottom:18px;
+
+border:1.5px solid var(--border);
+
+border-radius:9px;
+
+font-size:14.5px;
+
+transition:.2s;
+
+background:#FFFDF8;
+
+font-family:'Public Sans',sans-serif;
+
+color:var(--ink);
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+outline:none;
+
+border-color:var(--moss);
+
+box-shadow:0 0 0 3px rgba(63,91,62,0.14);
+
+}
+
+textarea{
+
+resize:vertical;
+
+min-height:110px;
+
+}
+
+/* ===========================
+BUTTONS
+=========================== */
+
+button{
+
+border:none;
+
+padding:11px 22px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-size:14.5px;
+
+font-weight:600;
+
+transition:.2s;
+
+color:white;
+
+font-family:'Public Sans',sans-serif;
+
+}
+
+button:hover{
+
+transform:translateY(-2px);
+
+filter:brightness(1.05);
+
+}
+
+button:active{
+
+transform:translateY(0);
+
+}
+
+.accept{
+
+background:var(--moss);
+
+}
+
+.complete{
+
+background:var(--blue);
+
+}
+
+.edit{
+
+background:var(--gold);
+
+color:var(--soil);
+
+}
+
+.delete{
+
+background:var(--rust);
+
+}
+
+.logout{
+
+background:transparent;
+
+border:1.5px solid var(--gold);
+
+color:var(--gold-light);
+
+}
+
+.logout:hover{
+
+background:var(--gold);
+
+color:var(--soil);
+
+}
+
+button[type="submit"]{
+
+background:var(--soil);
+
+width:100%;
+
+font-size:15px;
+
+}
+
+button[type="submit"]:hover{
+
+background:var(--moss);
+
+}
+
+/* ===========================
+TABLE
+=========================== */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:14px;
+
+border-radius:12px;
+
+overflow:hidden;
+
+}
+
+thead{
+
+background:var(--soil);
+
+color:#FBF7EA;
+
+}
+
+th{
+
+padding:14px 15px;
+
+font-weight:600;
+
+font-size:13px;
+
+text-transform:uppercase;
+
+letter-spacing:0.03em;
+
+font-family:'IBM Plex Mono',monospace;
+
+}
+
+td{
+
+padding:14px 15px;
+
+border-bottom:1px solid var(--border);
+
+text-align:center;
+
+font-size:14px;
+
+}
+
+tbody tr{
+
+transition:.2s;
+
+}
+
+tbody tr:hover{
+
+background:var(--moss-pale);
+
+}
+
+/* ===========================
+IMAGES
+=========================== */
+
+img{
+
+border-radius:10px;
+
+object-fit:cover;
+
+}
+
+#preview{
+
+display:none;
+
+margin-top:15px;
+
+width:170px;
+
+height:170px;
+
+border-radius:14px;
+
+border:3px dashed var(--gold);
+
+object-fit:cover;
+
+}
+
+/* ===========================
+CHART
+=========================== */
+
+canvas{
+
+width:100%!important;
+
+height:360px!important;
+
+}
+
+/* ===========================
+TOAST
+=========================== */
+
+#toast{
+
+position:fixed;
+
+right:30px;
+
+top:90px;
+
+background:var(--soil);
+
+color:#FBF7EA;
+
+padding:15px 24px;
+
+border-radius:10px;
+
+display:none;
+
+font-weight:600;
+
+font-size:14px;
+
+box-shadow:var(--shadow-lg);
+
+z-index:9999;
+
+animation:slideIn .3s;
+
+border-left:4px solid var(--gold);
+
+}
+
+@keyframes slideIn{
+
+from{
+
+transform:translateX(100px);
+
+opacity:0;
+
+}
+
+to{
+
+transform:translateX(0);
+
+opacity:1;
+
+}
+
+}
+
+/* ===========================
+ANIMATION
+=========================== */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(16px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+width:9px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:var(--gold);
+
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:var(--paper-2);
+
+}
+/* ===========================
+CHAT MODAL
+=========================== */
+
+.chat-modal-content{
+
+width:480px;
+
+height:640px;
+
+background:var(--card);
+
+margin:30px auto;
+
+border-radius:18px;
+
+display:flex;
+
+flex-direction:column;
+
+overflow:hidden;
+
+box-shadow:var(--shadow-lg);
+
+}
+
+.chat-header{
+
+background:var(--soil);
+
+color:#FBF7EA;
+
+padding:16px 18px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.chat-messages{
+
+flex:1;
+
+padding:20px;
+
+overflow-y:auto;
+
+background:var(--paper);
+
+}
+
+.message{
+
+padding:11px 15px;
+
+margin-bottom:12px;
+
+border-radius:14px;
+
+max-width:75%;
+
+word-wrap:break-word;
+
+font-size:14.5px;
+
+}
+
+.sent{
+
+margin-left:auto;
+
+background:var(--moss-pale);
+
+color:var(--soil);
+
+}
+
+.received{
+
+margin-right:auto;
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+}
+
+.chat-footer{
+
+display:flex;
+
+padding:14px;
+
+border-top:1px solid var(--border);
+
+background:var(--card);
+
+}
+
+.chat-footer input{
+
+flex:1;
+
+margin:0;
+
+}
+
+.sendBtn{
+
+margin-left:10px;
+
+background:var(--moss);
+
+}
+
+.emptyChat{
+
+text-align:center;
+
+margin-top:150px;
+
+color:var(--ink-soft);
+
+font-size:14px;
+
+}
+
+.micBtn{
+
+margin-left:10px;
+
+background:var(--ink-soft);
+
+border:none;
+
+color:white;
+
+width:44px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-size:15px;
+
+}
+
+.micBtn.recording{
+
+background:var(--rust);
+
+animation:pulseMic 1s infinite;
+
+}
+
+@keyframes pulseMic{
+
+0%{ box-shadow:0 0 0 0 rgba(139,74,60,.5); }
+
+70%{ box-shadow:0 0 0 10px rgba(139,74,60,0); }
+
+100%{ box-shadow:0 0 0 0 rgba(139,74,60,0); }
+
+}
+
+.message audio{
+
+max-width:230px;
+
+height:38px;
+
+}
+
+.chat-inbox-btn{
+
+font-size:24px;
+
+position:relative;
+
+cursor:pointer;
+
+color:var(--soil);
+
+}
+
+.chat-inbox-panel{
+
+display:none;
+
+position:absolute;
+
+top:66px;
+
+right:25px;
+
+width:340px;
+
+max-height:420px;
+
+overflow-y:auto;
+
+background:var(--card);
+
+border-radius:14px;
+
+box-shadow:var(--shadow-lg);
+
+border:1px solid var(--border);
+
+z-index:9999;
+
+}
+
+.chat-inbox-panel h3{
+
+background:var(--soil);
+
+color:#FBF7EA;
+
+padding:15px 18px;
+
+font-size:16px;
+
+}
+
+.inbox-item{
+
+padding:14px 18px;
+
+border-bottom:1px solid var(--border);
+
+cursor:pointer;
+
+transition:.2s;
+
+font-size:14px;
+
+}
+
+.inbox-item:hover{
+
+background:var(--moss-pale);
+
+}
+
+.inbox-item small{
+
+color:var(--ink-soft);
+
+display:block;
+
+margin-top:3px;
+
+}
+/* ===========================
+TOPBAR ICON BUTTONS (chat + notification)
+=========================== */
+
+.topbar-icons{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.notification,
+.chat-inbox-btn{
+width:46px;
+height:46px;
+border-radius:50%;
+background:var(--card);
+border:1px solid var(--border);
+box-shadow:var(--shadow-sm);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+color:var(--soil);
+cursor:pointer;
+transition:.2s;
+}
+
+.notification:hover,
+.chat-inbox-btn:hover{
+background:var(--moss-pale);
+color:var(--moss);
+transform:translateY(-2px);
+box-shadow:var(--shadow-md);
+border-color:var(--moss-light);
+}
+
+.notification span{
+position:absolute;
+top:-6px;
+right:-6px;
+background:var(--rust);
+color:white;
+padding:2px 6px;
+border-radius:50%;
+font-size:10.5px;
+font-family:'IBM Plex Mono',monospace;
+min-width:18px;
+text-align:center;
+line-height:1.3;
+}
+
+/* ===========================
+PROFILE PHOTO UPLOAD
+=========================== */
+
+.avatar-wrap{
+position:relative;
+width:90px;
+margin:0 auto 15px;
+}
+
+.avatar-wrap .profile-avatar{
+margin-bottom:0;
+display:block;
+}
+
+.change-photo-btn{
+position:absolute;
+right:-4px;
+bottom:-4px;
+width:30px;
+height:30px;
+border-radius:50%;
+background:var(--soil);
+color:var(--gold-light);
+border:2px solid var(--paper);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+cursor:pointer;
+padding:0;
+transition:.2s;
+}
+
+.change-photo-btn:hover{
+background:var(--moss);
+transform:translateY(0) scale(1.06);
+}
+
+.photo-hint{
+font-size:11.5px;
+color:var(--ink-soft);
+font-family:'IBM Plex Mono',monospace;
+margin-top:-6px;
+margin-bottom:16px;
+}
+
+
+@media(max-width:900px){
+
+.sidebar{
+
+width:80px;
+
+}
+
+.sidebar h2{
+
+display:none;
+
+}
+
+.sidebar a{
+
+justify-content:center;
+
+padding:15px 5px;
+
+}
+
+.sidebar a span{
+
+display:none;
+
+}
+
+.content{
+
+margin-left:80px;
+
+width:calc(100% - 80px);
+
+}
+
+.nav-links{
+
+display:none;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+gap:16px;
+
+align-items:stretch;
+
+}
+
+.search-box{
+
+width:100%;
+
+}
+
+}
+.modal{
+
+display:none;
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(34,29,20,.55);
+
+z-index:99999;
+
+}
+
+.modal-content{
+
+background:var(--card);
+
+width:420px;
+
+margin:80px auto;
+
+padding:26px;
+
+border-radius:16px;
+
+box-shadow:var(--shadow-lg);
+
+animation:popup .25s;
+
+}
+
+.close{
+
+float:right;
+
+font-size:24px;
+
+cursor:pointer;
+
+color:var(--ink-soft);
+
+transition:.2s;
+
+}
+
+.close:hover{
+
+color:var(--rust);
+
+}
+
+.modal p{
+
+margin:12px 0;
+
+font-size:15.5px;
+
+}
+
+@keyframes popup{
+
+from{
+
+transform:scale(.92);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🌾 Smart Stubble
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="javascript:void(0)" onclick="showDashboard()">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="javascript:void(0)" onclick="showRequests()">
+                Requests
+            </a>
+        </li>
+
+        <li>
+            <a href="javascript:void(0)" onclick="showFertilizers()">
+                Fertilizers
+            </a>
+        </li>
+
+        <li>
+            <a href="javascript:void(0)" onclick="showReports()">
+                Reports
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="profile-menu">
+
+    <div class="profile-card" onclick="toggleProfileMenu()">
+
+        <img id="navbarAvatar" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+        <div>
+
+            <h4 id="profileName">Waste Manager</h4>
+
+            <small id="profileRole">Waste Management</small>
+
+        </div>
+
+        <span>▼</span>
+
+    </div>
+
+    <div class="dropdown" id="profileDropdown">
+
+        <a href="javascript:void(0)" onclick="openProfile()">
+            👤 My Profile
+        </a>
+
+        <a href="javascript:void(0)" onclick="openSettings()">
+            ⚙ Settings
+        </a>
+
+        <a href="javascript:void(0)" onclick="logout()">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+        
+
+    </div>
+
+</nav>
+
+<div class="main-container">
+
+<div class="sidebar">
+
+<h2>
+
+🌾 Smart Stubble
+
+</h2>
+
+<a href="#"
+onclick="showDashboard()">
+
+🏠 Dashboard
+
+</a>
+
+<a href="#"
+onclick="showRequests()">
+
+📋 Requests
+
+</a>
+
+<a href="#"
+onclick="showFertilizers()">
+
+🌱 Fertilizers
+
+</a>
+
+<a href="#"
+onclick="showReports()">
+
+📊 Reports
+
+</a>
+
+<a href="#" onclick="openProfile()">
+
+👤 Profile
+
+</a>
+
+<a href="#"
+onclick="logout()">
+
+🚪 Logout
+
+</a>
+
+</div>
+
+<div class="content">
+
+<div class="topbar">
+
+<div class="search-box">
+
+<input
+
+type="text"
+
+id="searchInput"
+
+placeholder="Search Farmers, Crops, Fertilizers..."
+
+onkeyup="searchTables()">
+
+</div>
+
+<div class="topbar-icons">
+
+<div class="chat-inbox-btn" onclick="toggleInbox()">
+
+💬
+
+</div>
+
+<div id="inboxPanel" class="chat-inbox-panel">
+
+<h3>💬 Messages</h3>
+
+<div id="inboxList">
+
+<p class="emptyChat" style="margin-top:20px;">Loading...</p>
+
+</div>
+
+</div>
+
+<div class="notification" onclick="toggleNotifications()">
+
+🔔
+
+<span
+id="notificationCount">
+
+0
+
+</span>
+
+</div>
+
+<div id="notificationPanel" class="notification-panel">
+
+<h3>
+🔔 Notifications
+</h3>
+
+<div id="notificationList">
+
+<p class="emptyNotification">
+No Notifications
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="welcome">
+
+<h1>
+
+Welcome,
+
+<span id="welcomeName">
+
+Waste Manager
+
+</span>
+
+👋
+
+</h1>
+
+<p>
+
+Manage pickup requests, fertilizer inventory and reports from one place.
+
+</p>
+
+</div>
+
+<!-- ==========================
+DASHBOARD
+========================== -->
+
+<div id="dashboardPage">
+
+<div class="cards">
+
+<div class="card total">
+
+<div class="icon">
+
+📦
+
+</div>
+
+<h3>
+
+Total Requests
+
+</h3>
+
+<p id="totalCount">
+
+0
+
+</p>
+
+<small>
+
+Overall Requests
+
+</small>
+
+</div>
+
+<div class="card pending">
+
+<div class="icon">
+
+🟡
+
+</div>
+
+<h3>
+
+Pending
+
+</h3>
+
+<p id="pendingCount">
+
+0
+
+</p>
+
+<small>
+
+Waiting For Pickup
+
+</small>
+
+</div>
+
+<div class="card accepted">
+
+<div class="icon">
+
+🚚
+
+</div>
+
+<h3>
+
+Accepted
+
+</h3>
+
+<p id="acceptedCount">
+
+0
+
+</p>
+
+<small>
+
+In Progress
+
+</small>
+
+</div>
+
+<div class="card completed">
+
+<div class="icon">
+
+✅
+
+</div>
+
+<h3>
+
+Completed
+
+</h3>
+
+<p id="completedCount">
+
+0
+
+</p>
+
+<small>
+
+Successfully Finished
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+REQUESTS PAGE
+========================== -->
+
+<div id="requestsPage" style="display:none;">
+
+<div class="section" id="pendingRequests">
+
+<h2>📋 Pending Pickup Requests</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Farmer</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Crop</th>
+<th>Quantity</th>
+<th>Expected Price</th>
+<th>Location</th>
+<th>Date</th>
+<th>Remarks</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="pendingTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="section" id="acceptedRequests">
+
+<h2>🚚 Accepted Pickup Requests</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Farmer</th>
+<th>Phone</th>
+<th>Crop</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Location</th>
+<th>Preferred Date</th>
+<th>Pickup Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="acceptedTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="section" id="completedRequests">
+
+<h2>✅ Completed Pickups</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Farmer</th>
+<th>Phone</th>
+<th>Crop</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Location</th>
+<th>Pickup Date</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="completedTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ==========================
+FERTILIZER PAGE
+========================== -->
+
+<div id="fertilizerPage" style="display:none;">
+
+<div class="section">
+
+<h2>🌱 Sell Organic Fertilizer</h2>
+
+<form id="fertilizerForm">
+
+<label><b>Fertilizer Type</b></label>
+
+<select
+id="fertilizerName"
+onchange="toggleOtherFertilizer()"
+required>
+
+<option value="">Select Fertilizer</option>
+
+<option value="Compost">Compost</option>
+
+<option value="Vermicompost">Vermicompost</option>
+
+<option value="Organic Manure">Organic Manure</option>
+
+<option value="Bio Fertilizer">Bio Fertilizer</option>
+
+<option value="Farm Yard Manure">Farm Yard Manure</option>
+
+<option value="Green Manure">Green Manure</option>
+
+<option value="Cow Dung Manure">Cow Dung Manure</option>
+
+<option value="Other">Other</option>
+
+</select>
+
+<input
+type="text"
+id="otherFertilizer"
+placeholder="Enter Fertilizer Name"
+style="display:none;">
+
+<textarea
+id="description"
+placeholder="Description"
+required>
+
+</textarea>
+
+<input
+type="number"
+id="fertilizerQuantity"
+placeholder="Available Quantity"
+required>
+
+<input
+type="number"
+id="fertilizerPrice"
+placeholder="Price Per Bag"
+required>
+
+<input
+type="file"
+id="image"
+accept="image/*">
+
+<img id="preview">
+
+<button type="submit">
+
+Add Fertilizer
+
+</button>
+
+</form>
+
+</div>
+
+<div class="section">
+
+<h2>
+
+🌿 My Fertilizer Inventory
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Description</th>
+
+<th>Quantity</th>
+
+<th>Price</th>
+
+<th>Image</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+</thead>
+
+<tbody id="myFertilizerTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ==========================
+REPORTS PAGE
+========================== -->
+
+<div id="reportsPage" style="display:none;">
+
+<div class="section">
+
+<h2>
+
+📊 Dashboard Analytics
+
+</h2>
+
+<canvas id="dashboardChart">
+
+</canvas>
+
+</div>
+
+</div>
+
+<div id="toast">
+
+Success
+
+</div>
+<!-- ================= PROFILE MODAL ================= -->
+
+<div id="profileModal" class="modal">
+
+<div class="modal-content profile-modal">
+
+<span class="close" onclick="closeProfile()">&times;</span>
+
+<div class="profile-header">
+
+<div class="avatar-wrap">
+    <img id="profileAvatarImg" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-avatar">
+    <button type="button" class="change-photo-btn" onclick="document.getElementById('profilePhotoInput').click()" title="Change photo">
+        <i class="fa-solid fa-camera"></i>
+    </button>
+</div>
+
+<input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="handleProfilePhotoChange(event)">
+<p class="photo-hint">Click the camera to add or change your photo</p>
+
+<h2 id="profileFullName"></h2>
+
+<p id="profileRoleText"></p>
+
+</div>
+
+<div class="profile-details">
+
+<div class="profile-row">
+<span>📧 Email</span>
+<strong id="profileEmail"></strong>
+</div>
+
+<div class="profile-row">
+<span>📱 Phone</span>
+<strong id="profilePhone"></strong>
+</div>
+
+<div class="profile-row">
+<span>🆔 User ID</span>
+<strong id="profileId"></strong>
+</div>
+
+</div>
+
+<button class="save-btn" onclick="closeProfile()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= SETTINGS ================= -->
+
+<div id="settingsModal" class="modal">
+
+<div class="modal-content settings-modal">
+
+<span class="close" onclick="closeSettings()">&times;</span>
+
+<h2>⚙ Settings</h2>
+
+<div class="setting-item">
+
+<div>
+
+<h4>🌙 Dark Mode</h4>
+
+<small>Enable dark theme</small>
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox" id="darkMode">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h4>📧 Email Notifications</h4>
+
+<small>Receive updates by email</small>
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox" checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h4>🔄 Auto Refresh</h4>
+
+<small>Refresh dashboard every 5 seconds</small>
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox" checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h4>🖼 Profile Photo</h4>
+
+<small>Show profile photo across the dashboard</small>
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<button class="save-btn" onclick="saveSettings()">
+
+💾 Save Settings
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+    // ==========================================
+// API URLs
+// ==========================================
+
+const API_URL = "http://localhost:5000/api/requests";
+const FERTILIZER_API = "http://localhost:5000/api/fertilizers";
+
+// ==========================================
+// Current User
+// ==========================================
+
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (!currentUser || currentUser.role !== "Waste Management") {
+
+    alert("Please login first.");
+
+    window.location.href = "login.html";
+
+}
+const currentUserId = currentUser.id;
+// ==========================================
+// Profile Information
+// ==========================================
+
+document.getElementById("welcomeName").innerText = currentUser.name;
+
+document.getElementById("profileName").innerText = currentUser.name;
+
+document.getElementById("profileRole").innerText = currentUser.role;
+
+// ==========================================
+// Profile Photo (stored locally per user)
+// ==========================================
+
+const PROFILE_PHOTO_KEY = "profilePhoto_" + currentUser.id;
+
+function applyStoredProfilePhoto(){
+    const saved = localStorage.getItem(PROFILE_PHOTO_KEY);
+    if(saved){
+        document.getElementById("navbarAvatar").src = saved;
+        document.getElementById("profileAvatarImg").src = saved;
+    }
+}
+
+applyStoredProfilePhoto();
+
+function handleProfilePhotoChange(event){
+
+    const file = event.target.files[0];
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")){
+        alert("Please choose an image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+        const dataUrl = e.target.result;
+        document.getElementById("navbarAvatar").src = dataUrl;
+        document.getElementById("profileAvatarImg").src = dataUrl;
+        try{
+            localStorage.setItem(PROFILE_PHOTO_KEY, dataUrl);
+        }catch(err){
+            console.error("Could not save photo:", err);
+        }
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+// ==========================================
+// Profile Dropdown
+// ==========================================
+
+function toggleProfileMenu(){
+
+    const menu=document.getElementById("profileDropdown");
+
+    menu.style.display=
+
+    menu.style.display==="block"
+
+    ? "none"
+
+    : "block";
+
+}
+
+window.onclick = function(e){
+
+    if(!e.target.closest(".profile-menu")){
+
+        document.getElementById("profileDropdown").style.display="none";
+
+    }
+
+    if(!e.target.closest(".notification") && !e.target.closest("#notificationPanel")){
+
+        document.getElementById("notificationPanel").style.display="none";
+
+    }
+
+    if(!e.target.closest(".chat-inbox-btn") && !e.target.closest("#inboxPanel")){
+
+        document.getElementById("inboxPanel").style.display="none";
+
+    }
+
+}
+// ===================== PROFILE ======================
+
+function openProfile(){
+
+document.getElementById("profileModal").style.display="block";
+
+document.getElementById("profileFullName").innerText=currentUser.name;
+
+document.getElementById("profileEmail").innerText=currentUser.email;
+
+document.getElementById("profilePhone").innerText=currentUser.phone || "Not Available";
+
+document.getElementById("profileRoleText").innerText=currentUser.role;
+
+document.getElementById("profileId").innerText=currentUser.id;
+
+applyStoredProfilePhoto();
+
+}
+
+function closeProfile(){
+
+document.getElementById("profileModal").style.display="none";
+
+}
+
+// ===================== SETTINGS ======================
+
+function openSettings(){
+
+document.getElementById("settingsModal").style.display="block";
+
+}
+
+function closeSettings(){
+
+document.getElementById("settingsModal").style.display="none";
+
+}
+
+function saveSettings(){
+
+const dark=document.getElementById("darkMode").checked;
+
+if(dark){
+
+document.body.style.background="#1f2937";
+
+document.body.style.color="white";
+
+}
+
+else{
+
+document.body.style.background="#f4f7fb";
+
+document.body.style.color="#333";
+
+}
+
+showToast("Settings Saved");
+
+closeSettings();
+
+}
+// ==========================================
+// Navigation
+// ==========================================
+
+function hidePages(){
+
+    document.getElementById("dashboardPage").style.display="none";
+
+    document.getElementById("requestsPage").style.display="none";
+
+    document.getElementById("fertilizerPage").style.display="none";
+
+    document.getElementById("reportsPage").style.display="none";
+
+}
+
+function showDashboard(){
+
+    hidePages();
+
+    document.getElementById("dashboardPage").style.display="block";
+
+}
+
+function showRequests(){
+
+    hidePages();
+
+    document.getElementById("requestsPage").style.display="block";
+
+}
+
+function showFertilizers(){
+
+    hidePages();
+
+    document.getElementById("fertilizerPage").style.display="block";
+
+}
+
+function showReports(){
+
+    hidePages();
+
+    document.getElementById("reportsPage").style.display="block";
+
+    loadChart();
+
+}
+
+// ==========================================
+// Toast Notification
+// ==========================================
+
+function showToast(message){
+
+    const toast=document.getElementById("toast");
+
+    toast.innerText=message;
+
+    toast.style.display="block";
+
+    setTimeout(()=>{
+
+        toast.style.display="none";
+
+    },3000);
+
+}
+
+// ==========================================
+// Image Preview
+// ==========================================
+
+document.getElementById("image").addEventListener("change",function(){
+
+    const file=this.files[0];
+
+    if(!file) return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+
+        const preview=document.getElementById("preview");
+
+        preview.src=e.target.result;
+
+        preview.style.display="block";
+
+    }
+
+    reader.readAsDataURL(file);
+
+});
+
+// ==========================================
+// Notifications
+// ==========================================
+
+function toggleNotifications(){
+
+    const panel = document.getElementById("notificationPanel");
+
+    panel.style.display =
+        panel.style.display === "block"
+        ? "none"
+        : "block";
+
+}
+
+// ==========================================
+// Search
+// ==========================================
+
+function searchTables(){
+
+    const value=document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    const rows=document.querySelectorAll("tbody tr");
+
+    rows.forEach(row=>{
+
+        row.style.display=row.innerText.toLowerCase()
+        .includes(value)
+
+        ? ""
+
+        : "none";
+
+    });
+
+}
+// ==========================================
+// Load Pending Requests
+// ==========================================
+
+async function loadPending(){
+
+    try{
+
+        const response = await fetch(API_URL + "/status/Pending");
+
+        const requests = await response.json();
+        console.log(requests);
+
+
+        document.getElementById("pendingCount").innerText = requests.length;
+
+        document.getElementById("notificationCount").innerText = requests.length;
+
+        const notifList = document.getElementById("notificationList");
+
+        if(requests.length === 0){
+
+            notifList.innerHTML = "<p class='emptyNotification'>No Notifications</p>";
+
+        } else {
+
+            notifList.innerHTML = "";
+
+            requests.forEach(r => {
+
+                notifList.innerHTML += `
+                <div class="notification-item">
+
+                    <b>🌾 ${r.crop_type}</b><br>
+
+                    ${r.quantity} Kg waiting for pickup
+
+                    <br>
+
+                    <small>Farmer : ${r.name}</small>
+
+                </div>
+                `;
+
+            });
+
+        }
+
+        let html = "";
+
+        requests.forEach(request=>{
+
+            html += `
+            <tr>
+
+                <td>${request.id}</td>
+
+                <td>${request.name}</td>
+
+                <td>${request.email}</td>
+
+                <td>${request.phone || "-"}</td>
+
+                <td>${request.crop_type}</td>
+
+                <td>${request.quantity}</td>
+
+                <td>₹${request.expected_price}</td>
+
+                <td>${request.location}</td>
+
+                <td>${request.preferred_date}</td>
+
+                <td>${request.remarks || "-"}</td>
+
+                <td>
+
+                    <button
+class="accept"
+onclick="acceptRequest(${request.id})">
+
+Accept
+
+</button>
+
+<button
+class="chatBtn"
+onclick="openChat(
+    ${request.farmer_id},
+    '${request.name}'
+)">
+
+💬 Chat
+
+</button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        });
+
+        document.getElementById("pendingTable").innerHTML = html;
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// ==========================================
+// Accept Request
+// ==========================================
+
+async function acceptRequest(id){
+
+    let pickupDate = prompt("Enter Pickup Date (YYYY-MM-DD)");
+
+    if(!pickupDate) return;
+
+    const todayStr = new Date().toISOString().split("T")[0];
+
+    while(true){
+
+        const isValidFormat = /^\d{4}-\d{2}-\d{2}$/.test(pickupDate);
+
+        if(!isValidFormat || isNaN(new Date(pickupDate).getTime())){
+
+            pickupDate = prompt("Invalid format. Please enter date as YYYY-MM-DD:");
+
+            if(!pickupDate) return;
+
+            continue;
+
+        }
+
+        if(pickupDate < todayStr){
+
+            pickupDate = prompt("Pickup date cannot be in the past. Please enter today's date or a future date (YYYY-MM-DD):");
+
+            if(!pickupDate) return;
+
+            continue;
+
+        }
+
+        break;
+
+    }
+
+    try{
+
+        const response = await fetch(API_URL + "/accept",{
+
+            method:"PUT",
+
+            headers:{
+
+                "Content-Type":"application/json"
+
+            },
+
+            body:JSON.stringify({
+
+                id:id,
+
+                waste_manager_id:currentUser.id,
+
+                pickup_date:pickupDate
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        showToast(data.message);
+
+        loadDashboard();
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// ==========================================
+// Load Accepted Requests
+// ==========================================
+
+async function loadAccepted(){
+
+    try{
+
+        const response = await fetch(API_URL + "/accepted/" + currentUser.id);
+
+        const requests = await response.json();
+
+        document.getElementById("acceptedCount").innerText = requests.length;
+
+        let html = "";
+
+        requests.forEach(request=>{
+
+            html += `
+            <tr>
+
+                <td>${request.id}</td>
+
+                <td>${request.name}</td>
+
+                <td>${request.phone || "-"}</td>
+
+                <td>${request.crop_type}</td>
+
+                <td>${request.quantity}</td>
+
+                <td>₹${request.expected_price}</td>
+
+                <td>${request.location}</td>
+
+                <td>${request.preferred_date}</td>
+
+                <td>${request.pickup_date || "-"}</td>
+
+                <td>${request.status}</td>
+
+                <td>
+
+                    <button
+                    class="complete"
+                    onclick="completeRequest(${request.id})">
+
+                    Complete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        });
+
+        document.getElementById("acceptedTable").innerHTML = html;
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// ==========================================
+// Complete Request
+// ==========================================
+
+async function completeRequest(id){
+
+    try{
+
+        const response = await fetch(API_URL + "/complete",{
+
+            method:"PUT",
+
+            headers:{
+
+                "Content-Type":"application/json"
+
+            },
+
+            body:JSON.stringify({
+
+                id:id
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        showToast(data.message);
+
+        loadDashboard();
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// ==========================================
+// Load Completed Requests
+// ==========================================
+
+async function loadCompleted(){
+
+    try{
+
+        const response = await fetch(API_URL + "/status/Completed");
+
+        const requests = await response.json();
+
+        document.getElementById("completedCount").innerText = requests.length;
+
+        document.getElementById("totalCount").innerText =
+
+            Number(document.getElementById("pendingCount").innerText)
+
+            +
+
+            Number(document.getElementById("acceptedCount").innerText)
+
+            +
+
+            Number(document.getElementById("completedCount").innerText);
+
+        let html = "";
+
+        requests.forEach(request=>{
+
+            html += `
+
+            <tr>
+
+                <td>${request.id}</td>
+
+                <td>${request.name}</td>
+
+                <td>${request.phone || "-"}</td>
+
+                <td>${request.crop_type}</td>
+
+                <td>${request.quantity}</td>
+
+                <td>₹${request.expected_price}</td>
+
+                <td>${request.location}</td>
+
+                <td>${request.pickup_date || "-"}</td>
+
+                <td>${request.status}</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        document.getElementById("completedTable").innerHTML = html;
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+// ==========================================
+// Show/Hide Other Fertilizer
+// ==========================================
+
+function toggleOtherFertilizer(){
+
+    const fertilizer=document.getElementById("fertilizerName").value;
+
+    const other=document.getElementById("otherFertilizer");
+
+    if(fertilizer==="Other"){
+
+        other.style.display="block";
+
+        other.required=true;
+
+    }
+
+    else{
+
+        other.style.display="none";
+
+        other.required=false;
+
+        other.value="";
+
+    }
+
+}
+
+// ==========================================
+// Add Fertilizer
+// ==========================================
+
+document.getElementById("fertilizerForm").addEventListener("submit",async function(e){
+
+    e.preventDefault();
+
+    let fertilizerName=document.getElementById("fertilizerName").value;
+
+    if(fertilizerName==="Other"){
+
+        fertilizerName=document.getElementById("otherFertilizer").value.trim();
+
+    }
+
+    const imageFile=document.getElementById("image").files[0];
+
+    const formData=new FormData();
+
+    formData.append("waste_manager_id",currentUser.id);
+
+    formData.append("fertilizer_name",fertilizerName);
+
+    formData.append("description",document.getElementById("description").value);
+
+    formData.append("quantity",document.getElementById("fertilizerQuantity").value);
+
+    formData.append("price",document.getElementById("fertilizerPrice").value);
+
+    if(imageFile){
+
+        formData.append("image",imageFile);
+
+    }
+
+    try{
+
+        const response=await fetch(FERTILIZER_API+"/add",{
+
+            method:"POST",
+
+            body:formData
+
+        });
+
+        const data=await response.json();
+
+        showToast(data.message);
+
+        document.getElementById("fertilizerForm").reset();
+
+        document.getElementById("preview").style.display="none";
+
+        loadMyFertilizers();
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+        showToast("Unable to add fertilizer.");
+
+    }
+
+});
+
+// ==========================================
+// Load My Fertilizers
+// ==========================================
+
+async function loadMyFertilizers(){
+
+    try{
+
+        const response=await fetch(FERTILIZER_API);
+
+        const fertilizers=await response.json();
+
+        let html="";
+
+        fertilizers.forEach(item=>{
+
+            if(item.waste_manager_id==currentUser.id){
+
+                html+=`
+
+                <tr>
+
+                <td>${item.id}</td>
+
+                <td>${item.fertilizer_name}</td>
+
+                <td>${item.description}</td>
+
+                <td>${item.quantity}</td>
+
+                <td>₹${item.price}</td>
+
+                <td>
+
+                ${item.image
+
+                ? `<img src="http://localhost:5000/${item.image}" width="80" height="80">`
+
+                : "No Image"}
+
+                </td>
+
+                <td>
+
+                <button
+
+                class="edit"
+
+                onclick="editFertilizer(${item.id})">
+
+                Edit
+
+                </button>
+
+                </td>
+
+                <td>
+
+                <button
+
+                class="delete"
+
+                onclick="deleteFertilizer(${item.id})">
+
+                Delete
+
+                </button>
+
+                </td>
+
+                </tr>
+
+                `;
+
+            }
+
+        });
+
+        document.getElementById("myFertilizerTable").innerHTML=html;
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// ==========================================
+// Edit Fertilizer
+// ==========================================
+
+async function editFertilizer(id){
+
+    const price=prompt("Enter New Price");
+
+    if(!price) return;
+
+    const quantity=prompt("Enter New Quantity");
+
+    if(!quantity) return;
+
+    try{
+
+        const response=await fetch(FERTILIZER_API+"/edit",{
+
+            method:"PUT",
+
+            headers:{
+
+                "Content-Type":"application/json"
+
+            },
+
+            body:JSON.stringify({
+
+                id,
+
+                price,
+
+                quantity
+
+            })
+
+        });
+
+        const data=await response.json();
+
+        showToast(data.message);
+
+        loadMyFertilizers();
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// ==========================================
+// Delete Fertilizer
+// ==========================================
+
+async function deleteFertilizer(id){
+
+    if(!confirm("Delete this fertilizer?")) return;
+
+    try{
+
+        const response=await fetch(FERTILIZER_API+"/delete/"+id,{
+
+            method:"DELETE"
+
+        });
+
+        const data=await response.json();
+
+        if(!response.ok){
+
+            showToast(data.message || "Failed to delete fertilizer.");
+
+            return;
+
+        }
+
+        showToast(data.message);
+
+        loadMyFertilizers();
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+        showToast("Something went wrong while deleting.");
+
+    }
+
+}
+// ==========================================
+// Dashboard Chart
+// ==========================================
+
+let dashboardChart;
+
+function loadChart(){
+
+    const pending = Number(document.getElementById("pendingCount").innerText);
+
+    const accepted = Number(document.getElementById("acceptedCount").innerText);
+
+    const completed = Number(document.getElementById("completedCount").innerText);
+
+    const ctx = document
+        .getElementById("dashboardChart")
+        .getContext("2d");
+
+    if(dashboardChart){
+
+        dashboardChart.destroy();
+
+    }
+
+    dashboardChart = new Chart(ctx,{
+
+        type:"bar",
+
+        data:{
+
+            labels:[
+
+                "Pending",
+
+                "Accepted",
+
+                "Completed"
+
+            ],
+
+            datasets:[{
+
+                label:"Requests",
+
+                data:[
+
+                    pending,
+
+                    accepted,
+
+                    completed
+
+                ],
+
+                backgroundColor:[
+
+                    "#FFC107",
+
+                    "#2196F3",
+
+                    "#4CAF50"
+
+                ],
+
+                borderRadius:8
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                legend:{
+
+                    display:false
+
+                }
+
+            },
+
+            scales:{
+
+                y:{
+
+                    beginAtZero:true,
+
+                    ticks:{
+
+                        precision:0
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+// ==========================================
+// Dashboard Loader
+// ==========================================
+
+async function loadDashboard(){
+
+    await loadPending();
+
+    await loadAccepted();
+
+    await loadCompleted();
+
+    await loadMyFertilizers();
+
+}
+
+// ==========================================
+// Logout
+// ==========================================
+
+function logout(){
+
+    if(confirm("Are you sure you want to logout?")){
+
+        localStorage.removeItem("currentUser");
+
+        window.location.href="login.html";
+
+    }
+
+}
+
+// ==========================================
+// Initial Load
+// ==========================================
+
+loadDashboard();
+
+showDashboard();
+
+setInterval(async()=>{
+
+    await loadDashboard();
+
+    if(document.getElementById("reportsPage").style.display==="block"){
+
+        loadChart();
+
+    }
+
+},5000);
+
+/* ===========================
+CHAT VARIABLES
+=========================== */
+
+let chatReceiverId = null;
+let chatReceiverName = "";
+let chatInterval = null;
+
+
+function openChat(receiverId, receiverName){
+
+    chatReceiverId = receiverId;
+    chatReceiverName = receiverName;
+
+    document.getElementById("chatTitle").innerHTML =
+    `💬 Chat with ${receiverName}`;
+
+    document.getElementById("chatModal").style.display = "block";
+
+    loadMessages();
+
+    if(chatInterval){
+        clearInterval(chatInterval);
+    }
+
+    chatInterval = setInterval(loadMessages,3000);
+
+}
+function closeChat(){
+
+    document.getElementById("chatModal").style.display = "none";
+
+    if(chatInterval){
+        clearInterval(chatInterval);
+    }
+
+}
+async function loadMessages(){
+
+    if(!chatReceiverId) return;
+
+    // Don't rebuild the message list while a voice note is playing —
+    // doing so replaces the <audio> element mid-playback and cuts it off.
+    const anyAudioPlaying = Array.from(
+        document.querySelectorAll("#chatMessages audio")
+    ).some(audio => !audio.paused);
+
+    if(anyAudioPlaying) return;
+
+    try{
+
+        const response = await fetch(
+            `http://localhost:5000/api/chat/${currentUserId}/${chatReceiverId}`
+        );
+
+        const messages = await response.json();
+
+        let html = "";
+
+        if(messages.length===0){
+
+            html = `
+                <p class="emptyChat">
+                    No messages yet.
+                </p>
+            `;
+
+        }else{
+
+            messages.forEach(msg=>{
+
+                const bubbleClass = msg.sender_id == currentUserId ? "sent" : "received";
+
+                const content = msg.voice_url
+                    ? `<audio controls data-voice-url="http://localhost:5000/${msg.voice_url}"></audio>`
+                    : msg.message;
+
+                html += `
+
+                <div class="message ${bubbleClass}">
+
+                    ${content}
+
+                </div>
+
+                `;
+
+            });
+
+        }
+
+        document.getElementById("chatMessages").innerHTML = html;
+
+        document.getElementById("chatMessages").scrollTop =
+        document.getElementById("chatMessages").scrollHeight;
+
+        loadVoiceMessages();
+
+    }catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+// Fixes Chrome/Edge bug where recorded WebM audio shows
+// an incorrect (often infinite) duration, cutting playback short.
+// Fully downloads each voice message into memory before attaching
+// it to the audio player, instead of letting the browser stream it
+// live over the network — avoids a browser quirk where inline
+// streamed playback can stop early even though the file is complete.
+async function loadVoiceMessages(){
+
+    const audios = document.querySelectorAll("#chatMessages audio[data-voice-url]");
+
+    for(const audio of audios){
+
+        const url = audio.getAttribute("data-voice-url");
+
+        audio.removeAttribute("data-voice-url");
+
+        try{
+
+            const response = await fetch(url);
+            const blob = await response.blob();
+
+            audio.src = URL.createObjectURL(blob);
+
+        }catch(err){
+
+            console.error("Failed to load voice message:", err);
+
+        }
+
+    }
+
+}
+
+async function sendMessage(){
+
+    const input = document.getElementById("chatInput");
+
+    const text = input.value.trim();
+
+    if(text==="") return;
+
+    await fetch("http://localhost:5000/api/chat/send",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            sender_id: currentUserId,
+
+            receiver_id: chatReceiverId,
+
+            sender_role:"Waste Management",
+
+            receiver_role:"Farmer",
+
+            message:text
+
+        })
+
+    });
+
+    input.value="";
+
+    loadMessages();
+
+}
+
+// ==========================================
+// ==========================================
+// Voice Messages
+// ==========================================
+
+let audioContext = null;
+let micStream = null;
+let sourceNode = null;
+let scriptProcessorNode = null;
+let gainNode = null;
+let recordedChunks = [];
+let recordingStartTime = 0;
+let isRecording = false;
+
+// Records raw PCM samples directly via the Web Audio API instead
+// of MediaRecorder + WebM, which some Chromium browsers decode
+// unreliably (causing truncated playback). Raw samples are then
+// packaged into a WAV file with a correct, guaranteed-accurate duration.
+
+async function toggleVoiceRecording(){
+
+    if(!chatReceiverId){
+        showToast("Open a chat first.");
+        return;
+    }
+
+    if(!isRecording){
+
+        try{
+
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            if(audioContext.state === "suspended"){
+                await audioContext.resume();
+            }
+
+            sourceNode = audioContext.createMediaStreamSource(micStream);
+
+            scriptProcessorNode = audioContext.createScriptProcessor(4096, 1, 1);
+
+            recordedChunks = [];
+            recordingStartTime = Date.now();
+
+            scriptProcessorNode.onaudioprocess = function(e){
+
+                const channelData = e.inputBuffer.getChannelData(0);
+                recordedChunks.push(new Float32Array(channelData));
+
+            };
+
+            gainNode = audioContext.createGain();
+
+            // Near-zero (not exactly 0) so the browser doesn't treat
+            // this as a fully silent output and throttle processing
+            // to save power, which was cutting recordings short.
+            gainNode.gain.value = 0.0001;
+
+            sourceNode.connect(scriptProcessorNode);
+            scriptProcessorNode.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            isRecording = true;
+
+            document.getElementById("micBtn").classList.add("recording");
+
+        }catch(err){
+
+            console.error(err);
+            showToast("Microphone access denied.");
+
+        }
+
+    }else{
+
+        isRecording = false;
+
+        document.getElementById("micBtn").classList.remove("recording");
+
+        scriptProcessorNode.disconnect();
+        sourceNode.disconnect();
+        gainNode.disconnect();
+
+        micStream.getTracks().forEach(track => track.stop());
+
+        const sampleRate = audioContext.sampleRate;
+
+        const totalSamples = recordedChunks.reduce((sum, c) => sum + c.length, 0);
+        const capturedSeconds = totalSamples / sampleRate;
+        const wallClockSeconds = (Date.now() - recordingStartTime) / 1000;
+
+        console.log(
+            `Recording diagnostic — you recorded for ${wallClockSeconds.toFixed(2)}s, ` +
+            `captured ${capturedSeconds.toFixed(2)}s of audio.`
+        );
+
+        const wavBlob = buildWavFromChunks(recordedChunks, sampleRate);
+
+        audioContext.close();
+
+        await sendVoiceMessage(wavBlob, "voice.wav");
+
+    }
+
+}
+
+function buildWavFromChunks(chunks, sampleRate){
+
+    let totalLength = 0;
+
+    chunks.forEach(c => totalLength += c.length);
+
+    const merged = new Float32Array(totalLength);
+
+    let writeOffset = 0;
+
+    chunks.forEach(c => {
+        merged.set(c, writeOffset);
+        writeOffset += c.length;
+    });
+
+    return encodeWavFromSamples(merged, sampleRate, 1);
+
+}
+
+function encodeWavFromSamples(samples, sampleRate, numChannels){
+
+    const bitDepth = 16;
+    const bytesPerSample = bitDepth / 8;
+    const blockAlign = numChannels * bytesPerSample;
+
+    const buffer = new ArrayBuffer(44 + samples.length * bytesPerSample);
+    const view = new DataView(buffer);
+
+    writeWavString(view, 0, "RIFF");
+    view.setUint32(4, 36 + samples.length * bytesPerSample, true);
+    writeWavString(view, 8, "WAVE");
+    writeWavString(view, 12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * blockAlign, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitDepth, true);
+    writeWavString(view, 36, "data");
+    view.setUint32(40, samples.length * bytesPerSample, true);
+
+    let offset = 44;
+
+    for(let i = 0; i < samples.length; i++, offset += 2){
+
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+
+    }
+
+    return new Blob([view], { type: "audio/wav" });
+
+}
+
+function writeWavString(view, offset, str){
+
+    for(let i = 0; i < str.length; i++){
+
+        view.setUint8(offset + i, str.charCodeAt(i));
+
+    }
+
+}
+
+async function sendVoiceMessage(audioBlob, filename){
+
+    try{
+
+        const formData = new FormData();
+
+        formData.append("voice", audioBlob, filename || "voice.webm");
+        formData.append("sender_id", currentUserId);
+        formData.append("receiver_id", chatReceiverId);
+        formData.append("sender_role", "Waste Management");
+        formData.append("receiver_role", "Farmer");
+
+        const response = await fetch("http://localhost:5000/api/chat/send-voice", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+
+            console.error("Voice send failed:", JSON.stringify(data, null, 2));
+
+            alert("VOICE ERROR DETAILS:\n" + JSON.stringify(data, null, 2));
+            showToast(data.message || "Failed to send voice message.");
+            return;
+
+        }
+
+        loadMessages();
+
+    }catch(err){
+
+        console.error(err);
+        showToast("Failed to send voice message.");
+
+    }
+
+}
+
+// ==========================================
+// Messages Inbox
+// ==========================================
+
+function toggleInbox(){
+
+    const panel = document.getElementById("inboxPanel");
+
+    const opening = panel.style.display !== "block";
+
+    panel.style.display = opening ? "block" : "none";
+
+    if(opening){
+        loadInbox();
+    }
+
+}
+
+async function loadInbox(){
+
+    try{
+
+        const response = await fetch(
+            `http://localhost:5000/api/chat/conversations/${currentUserId}/${encodeURIComponent("Waste Management")}`
+        );
+
+        const conversations = await response.json();
+
+        const list = document.getElementById("inboxList");
+
+        if(conversations.length === 0){
+
+            list.innerHTML = "<p class='emptyChat' style='margin-top:20px;'>No messages yet.</p>";
+
+        }else{
+
+            list.innerHTML = "";
+
+            conversations.forEach(c => {
+
+                list.innerHTML += `
+                <div class="inbox-item" onclick="openChat(${c.partner_id}, '${c.partner_name}')">
+                    <b>${c.partner_name}</b>
+                    <small>${c.last_message}</small>
+                </div>
+                `;
+
+            });
+
+        }
+
+    }catch(err){
+
+        console.error(err);
+
+    }
+
+}
+window.addEventListener("load", function(){
+
+    document.getElementById("chatInput").addEventListener("keypress", function(e){
+
+        if(e.key==="Enter"){
+
+            sendMessage();
+
+        }
+
+    });
+
+});
+</script>
+<!-- ===========================
+CHAT MODAL
+=========================== -->
+
+<div id="chatModal" class="modal">
+
+    <div class="chat-modal-content">
+
+        <div class="chat-header">
+
+            <h2 id="chatTitle">
+
+                💬 Chat
+
+            </h2>
+
+            <span class="close"
+                  onclick="closeChat()">
+
+                &times;
+
+            </span>
+
+        </div>
+
+        <div id="chatMessages"
+             class="chat-messages">
+
+            <p class="emptyChat">
+
+                No messages yet.
+
+            </p>
+
+        </div>
+
+        <div class="chat-footer">
+
+            <input
+
+                type="text"
+
+                id="chatInput"
+
+                placeholder="Type your message...">
+
+            <button
+
+                class="sendBtn"
+
+                onclick="sendMessage()">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+            <button
+
+                id="micBtn"
+
+                class="micBtn"
+
+                onclick="toggleVoiceRecording()">
+
+                <i class="fa-solid fa-microphone"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+</html>
